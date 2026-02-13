@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Services - TURBONETICS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+        }
+
+        .navbar {
+            background: #1f2d3d;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .navbar h2 {
+            font-size: 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #00c6ff;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .page-title {
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .description {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+
+        .btn-book {
+            display: inline-block;
+            padding: 8px 14px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .btn-book:hover {
+            background: #2c80b4;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>TURBONETICS</h2>
+    <a href="/dashboard/">Dashboard</a>
+</div>
+
+<div class="container">
+    <h2 class="page-title">Available Services</h2>
+
+    <div class="grid">
+        {% for service in services %}
+        <div class="card">
+            <h3>{{ service.name }}</h3>
+            <div class="description">{{ service.description }}</div>
+            <div class="price">₹{{ service.price }}</div>
+            <a href="/book-service/{{ service.id }}/" class="btn-book">
+                Book Service
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products - TURBONETICS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #1f2d3d;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .navbar h2 {
+            font-size: 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #00c6ff;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .page-title {
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        /* Product Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .category {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 8px;
+        }
+
+        .stock {
+            font-size: 13px;
+            margin-bottom: 10px;
+            color: #27ae60;
+        }
+
+        .description {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .empty {
+            color: #777;
+            font-size: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>TURBONETICS</h2>
+    <a href="/dashboard/">Dashboard</a>
+</div>
+
+<div class="container">
+    <h2 class="page-title">Automotive Products</h2>
+
+    {% if products %}
+        <div class="grid">
+            {% for product in products %}
+                <div class="card">
+                    <h3>{{ product.name }}</h3>
+                    <div class="category">Category: {{ product.category }}</div>
+                    <div class="price">₹{{ product.price }}</div>
+                    <div class="stock">Stock: {{ product.stock }}</div>
+                    <div class="description">{{ product.description }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty">No products available.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>
